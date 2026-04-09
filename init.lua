@@ -1,5 +1,9 @@
 -- [[ Global options ]]
 
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.opt.termguicolors = true
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
@@ -42,7 +46,12 @@ vim.o.splitbelow = true
 
 -- TODO: Change?
 vim.o.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.opt.listchars = { tab = "» ", nbsp = "␣" }
+
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.smarttab = true
+vim.o.expandtab = true
 
 -- Live preview for substitute command
 vim.o.inccommand = "split"
@@ -87,5 +96,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.hl.on_yank()
 	end,
 })
+
+vim.cmd.colorscheme("habamax")
 
 require("config.lazy")
