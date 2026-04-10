@@ -18,7 +18,7 @@ return {
       c = { 'clang-format' },
       cmake = { 'cmake-format' },
       cpp = { 'clang-format' },
-      json = { 'clang-format' },
+      json = { 'prettierd' },
       lua = { 'stylua' },
       python = { 'ruff' },
     },

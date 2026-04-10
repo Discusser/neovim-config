@@ -5,7 +5,9 @@ end
 
 return {
   'saghen/blink.cmp',
-  dependencies = { 'rafamadriz/friendly-snippets' },
+  dependencies = {
+    { 'L3MON4D3/LuaSnip', version = 'v2.*' },
+  },
   version = '1.*',
   event = { 'InsertEnter', 'CmdlineEnter' },
 

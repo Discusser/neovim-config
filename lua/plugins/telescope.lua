@@ -1,6 +1,7 @@
 return {
   'nvim-telescope/telescope.nvim',
   version = '*',
+  lazy = false, -- We need telescope-ui-select at startup
   dependencies = {
     'nvim-lua/plenary.nvim',
     { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
@@ -79,20 +80,6 @@ return {
         require('telescope.builtin').resume()
       end,
       desc = 'Telescope [R]esume',
-    },
-    {
-      '<leader>fs',
-      function()
-        require('telescope.builtin').lsp_document_symbols()
-      end,
-      desc = 'Telescope Document [S]ymbols',
-    },
-    {
-      '<leader>fS',
-      function()
-        require('telescope.builtin').lsp_workspace_symbols()
-      end,
-      desc = 'Telescope Workspace [S]ymbols',
     },
   },
 }

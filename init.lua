@@ -66,7 +66,7 @@ vim.o.confirm = true
 vim.keymap.set('n', '<Esc>', '<Cmd>nohlsearch<CR>')
 
 vim.diagnostic.config {
-  update_in_insert = true,
+  update_in_insert = false,
   severity_sort = true,
   float = { border = 'rounded', source = true },
   underline = { severity = { min = vim.diagnostic.severity.WARN } }, -- TODO: Change?
@@ -102,4 +102,3 @@ vim.api.nvim_create_autocmd('ExitPre', {
 vim.cmd.colorscheme 'habamax'
 
 require 'config.lazy'
-require 'config.lsp'
