@@ -108,6 +108,11 @@ return {
         },
       },
     })
+    vim.lsp.config('basedpyright', {
+      handlers = {
+        ['textDocument/publishDiagnostics'] = function() end,
+      },
+    })
 
     -- -- Manually set up ocamllsp because we install it via opam rather than Mason
     -- local language_id_of = {
