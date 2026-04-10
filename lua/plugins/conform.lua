@@ -16,7 +16,7 @@ return {
   opts = {
     formatters_by_ft = {
       c = { 'clang-format' },
-      cmake = { 'cmakelang' },
+      cmake = { 'cmake-format' },
       cpp = { 'clang-format' },
       json = { 'clang-format' },
       lua = { 'stylua' },
@@ -28,6 +28,9 @@ return {
     },
 
     format_on_save = { timeout_ms = 500 },
+
+    notify_on_error = false,
+    log_level = vim.log.levels.ERROR,
 
     -- Customize formatters
     formatters = {},
