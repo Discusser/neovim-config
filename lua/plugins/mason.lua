@@ -1,15 +1,17 @@
-return {{
-    "mason-org/mason.nvim",
-    opts = {}
-},
-{
-    "mason-org/mason-lspconfig.nvim",
+return {
+  {
+    'mason-org/mason.nvim',
+    opts = {},
+  },
+  {
+    'mason-org/mason-lspconfig.nvim',
     opts = {
-        automatic_enable = true,
-        ensure_installed = {"lua_ls"}
+      automatic_enable = true,
+      ensure_installed = { 'lua_ls' },
     },
     dependencies = {
-        { "mason-org/mason.nvim", opts = {} },
-        "neovim/nvim-lspconfig",
+      { 'mason-org/mason.nvim', opts = {} },
+      'neovim/nvim-lspconfig',
     },
-}}
+  },
+}
