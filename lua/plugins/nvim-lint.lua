@@ -11,13 +11,13 @@ return { -- Linting
       python = { 'ruff' },
     }
 
-    -- local cmakelint = lint.linters.cmakelint
-    -- if cmakelint then
-    --   cmakelint.args = {
-    --     '--filter',
-    --     '-whitespace/indent,-linelength',
-    --   }
-    -- end
+    local cmakelint = lint.linters.cmakelint
+    if cmakelint then
+      cmakelint.args = {
+        '--filter',
+        '-whitespace/indent,-linelength',
+      }
+    end
 
     -- Create autocommand which carries out the actual linting
     -- on the specified events.

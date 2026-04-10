@@ -27,16 +27,69 @@ return {
       setup = function() end,
       set_default_multiplexer = function() end,
     }
-
-    vim.keymap.set({ 'n', 't' }, '<C-h>', ss.move_cursor_left, { desc = 'Move focus to the left window' })
-    vim.keymap.set({ 'n', 't' }, '<C-l>', ss.move_cursor_right, { desc = 'Move focus to the right window' })
-    vim.keymap.set({ 'n', 't' }, '<C-j>', ss.move_cursor_down, { desc = 'Move focus to the lower window' })
-    vim.keymap.set({ 'n', 't' }, '<C-k>', ss.move_cursor_up, { desc = 'Move focus to the upper window' })
+  end,
+  keys = {
+    {
+      '<C-h>',
+      function()
+        require('smart-splits').move_cursor_left()
+      end,
+      mode = { 'n', 't' },
+      desc = 'Move focus to the left window',
+    },
+    {
+      '<C-l>',
+      function()
+        require('smart-splits').move_cursor_right()
+      end,
+      mode = { 'n', 't' },
+      desc = 'Move focus to the right window',
+    },
+    {
+      '<C-j>',
+      function()
+        require('smart-splits').move_cursor_down()
+      end,
+      mode = { 'n', 't' },
+      desc = 'Move focus to the down window',
+    },
+    {
+      '<C-k>',
+      function()
+        require('smart-splits').move_cursor_up()
+      end,
+      mode = { 'n', 't' },
+      desc = 'Move focus to the up window',
+    },
     -- The keymaps for resizing conflict with Ctrl+ArrowKey cursor navigation in the terminal, so we only enable
     -- them in normal mode.
-    vim.keymap.set({ 'n' }, '<C-Up>', ss.resize_up, { desc = 'Resize split up' })
-    vim.keymap.set({ 'n' }, '<C-Down>', ss.resize_down, { desc = 'Resize split down' })
-    vim.keymap.set({ 'n' }, '<C-Left>', ss.resize_left, { desc = 'Resize split left' })
-    vim.keymap.set({ 'n' }, '<C-Right>', ss.resize_right, { desc = 'Resize split right' })
-  end,
+    {
+      '<C-Up>',
+      function()
+        require('smart-splits').resize_up()
+      end,
+      desc = 'Resize split up',
+    },
+    {
+      '<C-Down>',
+      function()
+        require('smart-splits').resize_down()
+      end,
+      desc = 'Resize split down',
+    },
+    {
+      '<C-Left>',
+      function()
+        require('smart-splits').resize_left()
+      end,
+      desc = 'Resize split left',
+    },
+    {
+      '<C-Right>',
+      function()
+        require('smart-splits').resize_right()
+      end,
+      desc = 'Resize split right',
+    },
+  },
 }

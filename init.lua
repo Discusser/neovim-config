@@ -70,13 +70,13 @@ vim.diagnostic.config {
   severity_sort = true,
   float = { border = 'rounded', source = true },
   underline = { severity = { min = vim.diagnostic.severity.WARN } }, -- TODO: Change?
-  -- virtual_lines = false,
   virtual_text = true,
 
   jump = { float = true },
 }
 
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open Diagnostic [Q]uickfix List' })
+vim.keymap.set('n', '<leader>ld', vim.diagnostic.open_float, { desc = '[L]SP Open [D]iagnostics in Float' })
 
 -- [[ Autocommands ]]
 
