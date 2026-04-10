@@ -16,29 +16,29 @@ return {
   },
 
   config = function()
-    local mapl = function(keys, func, desc, buf, mode)
-      mode = mode or 'n'
-      vim.keymap.set(mode, keys, func, { buffer = buf, desc = '[L]SP ' .. desc })
-    end
-    local map = function(keys, func, desc, buf, mode)
-      mode = mode or 'n'
-      vim.keymap.set(mode, keys, func, { buffer = buf, desc = 'LSP ' .. desc })
-    end
-
     vim.api.nvim_create_autocmd('LspAttach', {
       group = vim.api.nvim_create_augroup('disc-lsp-attach', { clear = true }),
       callback = function(event)
-        mapl('<leader>lr', vim.lsp.buf.rename, '[R]ename', event.buf)
-        mapl('<leader>la', vim.lsp.buf.code_action, 'Code [A]ction', event.buf)
-        map('gR', require('telescope.builtin').lsp_references, '[G]oto [R]eferences', event.buf)
-        map('gi', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation', event.buf)
-        map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition', event.buf)
-        map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration', event.buf)
-        mapl('<leader>ls', require('telescope.builtin').lsp_document_symbols, 'Open Document [S]ymbols', event.buf)
-        mapl('<leader>lS', require('telescope.builtin').lsp_dynamic_workspace_symbols, 'Open Workspace [S]ymbols', event.buf)
-        mapl('<leader>lt', require('telescope.builtin').lsp_type_definitions, 'Goto [T]ype Definition', event.buf)
-        map('K', vim.lsp.buf.hover, 'Hover', event.buf)
-        map('H', vim.lsp.buf.signature_help, 'Signature [H]elp', event.buf)
+        local mapl = function(keys, func, desc, mode)
+          mode = mode or 'n'
+          vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = '[L]SP ' .. desc })
+        end
+        local map = function(keys, func, desc, mode)
+          mode = mode or 'n'
+          vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP ' .. desc })
+        end
+
+        mapl('<leader>lr', vim.lsp.buf.rename, '[R]ename')
+        mapl('<leader>la', vim.lsp.buf.code_action, 'Code [A]ction')
+        map('gR', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
+        map('gi', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation')
+        map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
+        map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
+        mapl('<leader>ls', require('telescope.builtin').lsp_document_symbols, 'Open Document [S]ymbols')
+        mapl('<leader>lS', require('telescope.builtin').lsp_dynamic_workspace_symbols, 'Open Workspace [S]ymbols')
+        mapl('<leader>lt', require('telescope.builtin').lsp_type_definitions, 'Goto [T]ype Definition')
+        map('K', vim.lsp.buf.hover, 'Hover')
+        map('H', vim.lsp.buf.signature_help, 'Signature [H]elp')
 
         -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
         ---@param client vim.lsp.Client
@@ -87,6 +87,12 @@ return {
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
           end, 'Toggle Inlay [H]ints')
         end
+
+        if client and client.name == 'clangd' then
+          mapl('<leader>lw', function()
+            vim.cmd 'LspClangdSwitchSourceHeader'
+          end, 'Switch Between Source and Header')
+        end
       end,
     })
 
@@ -102,14 +108,6 @@ return {
         },
       },
     })
-
-    vim.lsp.client.on_attach = function(client, bufnr)
-      if client.name == 'clangd' then
-        mapl('<leader>lw', function()
-          vim.cmd 'LspClangdSwitchSourceHeader'
-        end, 'Switch Between Source and Header', bufnr)
-      end
-    end
 
     -- -- Manually set up ocamllsp because we install it via opam rather than Mason
     -- local language_id_of = {
