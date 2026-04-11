@@ -6,6 +6,7 @@ return {
     'nvim-lua/plenary.nvim',
     { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
     { 'nvim-telescope/telescope-ui-select.nvim' },
+    'folke/todo-comments.nvim', -- We need todo-comments for :TodoTelescope
   },
   config = function()
     require('telescope').setup {
@@ -80,6 +81,13 @@ return {
         require('telescope.builtin').resume()
       end,
       desc = 'Telescope [R]esume',
+    },
+    {
+      '<leader>ft',
+      function()
+        vim.cmd 'TodoTelescope'
+      end,
+      desc = 'Telescope [T]odo',
     },
   },
 }
