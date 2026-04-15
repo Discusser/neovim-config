@@ -14,25 +14,21 @@ return {
   },
 
   opts = {
-    formatters_by_ft = {
-      c = { 'clang-format' },
-      cmake = { 'cmake-format' },
-      cpp = { 'clang-format' },
-      json = { 'prettierd' },
-      lua = { 'stylua' },
-      python = { 'ruff' },
-    },
+    -- formatters_by_ft = {
+    -- c = { 'clang-format' },
+    -- cmake = { 'cmake-format' },
+    -- cpp = { 'clang-format' },
+    -- json = { 'prettierd' },
+    -- },
 
-    default_format_opts = {
-      lsp_format = 'fallback',
-    },
+    format_on_save = function(_)
+      return {
+        timeout_ms = 500,
+        lsp_format = 'fallback',
+      }
+    end,
 
-    format_on_save = { timeout_ms = 500 },
-
-    notify_on_error = false,
+    notify_on_error = true,
     log_level = vim.log.levels.ERROR,
-
-    -- Customize formatters
-    formatters = {},
   },
 }

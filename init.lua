@@ -69,7 +69,7 @@ vim.diagnostic.config {
   update_in_insert = false,
   severity_sort = true,
   float = { border = 'rounded', source = true },
-  underline = { severity = { min = vim.diagnostic.severity.WARN } }, -- TODO: Change?
+  underline = { severity = { min = vim.diagnostic.severity.WARN } },
   virtual_text = true,
 
   jump = { float = true },
