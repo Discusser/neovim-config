@@ -76,6 +76,13 @@ return {
       desc = 'Telescope [D]iagnostics',
     },
     {
+      '<leader>fD',
+      function()
+        require('telescope.builtin').diagnostics { bufnr = 0 }
+      end,
+      desc = 'Telescope [D]iagnostics in current buffer',
+    },
+    {
       '<leader>fr',
       function()
         require('telescope.builtin').resume()
